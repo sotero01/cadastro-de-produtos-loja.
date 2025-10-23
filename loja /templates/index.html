@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Loja do Sotero</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Loja Teste dos Produtos</h1>
+
+        <form id="form-produto" class="form-produto" action="/add" method="POST">
+            <input type="text" name="nome" id="nome" placeholder="Nome do produto" required>
+            <input type="number" name="preco" id="preco" placeholder="Preço" step="0.01" required>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <h2>Produtos</h2>
+        <table id="tabela-produtos">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produtos %}
+                <tr data-id="{{ loop.index0 }}">
+                    <td contenteditable="true">{{ p.nome }}</td>
+                    <td contenteditable="true">R$ {{ "%.2f"|format(p.preco) }}</td>
+                    <td>
+                        <button class="editar">Salvar</button>
+                        <button class="deletar">Deletar</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
